@@ -11,7 +11,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".profile.ProfileActivity"
-    android:background="@drawable/bf_cover">
+    android:background="@drawable/bf_cover"
+    android:fitsSystemWindows="false">
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content">

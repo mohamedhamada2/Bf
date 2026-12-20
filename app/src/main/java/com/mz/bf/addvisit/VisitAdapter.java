@@ -22,8 +22,6 @@ import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
-import butterknife.BindView;
-import butterknife.ButterKnife;
 
 public class VisitAdapter extends RecyclerView.Adapter<VisitAdapter.VisitHolder> {
     List<Visit> visitList;
@@ -82,18 +80,17 @@ public class VisitAdapter extends RecyclerView.Adapter<VisitAdapter.VisitHolder>
     }
 
     class VisitHolder extends RecyclerView.ViewHolder{
-        @BindView(R.id.txt_visit_num)
         TextView txt_visit_num;
-        @BindView(R.id.txt_visit_date)
         TextView txt_visit_date;
-        @BindView(R.id.txt_client_name)
         TextView txt_client_name;
-        @BindView(R.id.txt_notes)
         TextView txt_notes;
 
         public VisitHolder(@NonNull @NotNull View itemView) {
             super(itemView);
-            ButterKnife.bind(this,itemView);
+            txt_visit_num = itemView.findViewById(R.id.txt_visit_num);
+            txt_visit_date = itemView.findViewById(R.id.txt_visit_date);
+            txt_client_name = itemView.findViewById(R.id.txt_client_name);
+            txt_notes = itemView.findViewById(R.id.txt_notes);
         }
 
         public void setData(Visit visit) {

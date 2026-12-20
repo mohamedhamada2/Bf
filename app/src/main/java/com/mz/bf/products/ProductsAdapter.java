@@ -15,8 +15,6 @@ import java.util.List;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import butterknife.BindView;
-import butterknife.ButterKnife;
 
 public class ProductsAdapter extends RecyclerView.Adapter<ProductsAdapter.ProductsHolder> {
     List<Product> productList;
@@ -47,19 +45,19 @@ public class ProductsAdapter extends RecyclerView.Adapter<ProductsAdapter.Produc
     }
 
     class ProductsHolder extends RecyclerView.ViewHolder{
-        @BindView(R.id.txt_product_name)
         TextView txt_product_name;
-        @BindView(R.id.txt_one_amount)
         TextView txt_one_amount;
-        @BindView(R.id.txt_packet_amount)
         TextView txt_packet_amount;
-        @BindView(R.id.txt_one_sell_price)
+
         TextView txt_one_sell_price;
-        @BindView(R.id.txt_packet_sell_price)
         TextView txt_packet_sell_price;
         public ProductsHolder(@NonNull @NotNull View itemView) {
             super(itemView);
-            ButterKnife.bind(this,itemView);
+            txt_product_name = itemView.findViewById(R.id.txt_product_name);
+            txt_one_amount = itemView.findViewById(R.id.txt_one_amount);
+            txt_packet_amount = itemView.findViewById(R.id.txt_packet_amount);
+            txt_one_sell_price = itemView.findViewById(R.id.txt_one_sell_price);
+            txt_packet_sell_price = itemView.findViewById(R.id.txt_packet_sell_price);
         }
 
         public void setData(Product product) {

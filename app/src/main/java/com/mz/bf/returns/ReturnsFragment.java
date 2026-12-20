@@ -111,7 +111,6 @@ public class ReturnsFragment extends Fragment {
         fragmentHomeBinding.allBillsRecycler.setAdapter(allBillsAdapter);
         layoutManager = new LinearLayoutManager(getActivity());
         fragmentHomeBinding.allBillsRecycler.setLayoutManager(layoutManager);
-        fragmentHomeBinding.allBillsRecycler.setHasFixedSize(true);
     }
 
     public void setBills_product(Fatora fatora) {
@@ -139,7 +138,6 @@ public class ReturnsFragment extends Fragment {
                             products_recycler.setAdapter(billDetailsAdapter);
                             RecyclerView.LayoutManager layoutmanager = new LinearLayoutManager(getActivity());
                             products_recycler.setLayoutManager(layoutmanager);
-                            products_recycler.setHasFixedSize(true);
                             txt_no_data.setVisibility(View.GONE);
                             products_recycler.setVisibility(View.VISIBLE);
                         }

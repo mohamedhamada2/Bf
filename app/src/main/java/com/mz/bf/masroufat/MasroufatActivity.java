@@ -71,6 +71,5 @@ public class MasroufatActivity extends AppCompatActivity {
         activityMasroufatBinding.masrofatRecycler.setAdapter(masroufatAdapter);
         layoutManager = new LinearLayoutManager(this);
         activityMasroufatBinding.masrofatRecycler.setLayoutManager(layoutManager);
-        activityMasroufatBinding.masrofatRecycler.setHasFixedSize(true);
     }
 }

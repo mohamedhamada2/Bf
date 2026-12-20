@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/home2"
-        android:title="عرض الفواتير"
+        android:title="@string/tab_one_string"
         android:icon="@drawable/receipt"/>
     <item android:id="@+id/invoice_discount"
-        android:title="عرض المرتجعات"
+        android:title="@string/tab_two_string"
         android:icon="@drawable/discount_bill"/>
     <item android:id="@+id/invoice_without_discount"
-        android:title="إضافة مرتجع"
+        android:title="@string/tab_three_string"
         android:icon="@drawable/invoice"/>
     <item android:id="@+id/bills_of_month"
-        android:title="إضافة فاتورة"
+        android:title="@string/tab_four_string"
         android:icon="@drawable/calendar"/>
 </menu>

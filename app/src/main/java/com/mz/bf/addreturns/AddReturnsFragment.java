@@ -1,12 +1,15 @@
 package com.mz.bf.addreturns;
 
+import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.location.Location;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -59,17 +62,23 @@ import java.util.Locale;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
+import androidx.core.app.ActivityCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.room.Room;
+
+import io.nlopez.smartlocation.OnLocationUpdatedListener;
+import io.nlopez.smartlocation.SmartLocation;
+import io.nlopez.smartlocation.location.config.LocationAccuracy;
+import io.nlopez.smartlocation.location.config.LocationParams;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 
-public class AddReturnsFragment extends Fragment {
+public class AddReturnsFragment extends Fragment implements OnLocationUpdatedListener {
     FragmentAddReturnsBinding fragmentAddReturnsBinding;
     AddReturnsViewModel addReturnsViewModel;
     Calendar myCalendar;
@@ -85,7 +94,7 @@ public class AddReturnsFragment extends Fragment {
     List<FatoraDetail> fatoraDetailList;
     BillsAdapter billsAdapter;
     RecyclerView.LayoutManager layoutManager;
-    Double totalPrice,paid,remain,price_after_discount;
+    Double totalPrice,paid,remain,price_after_discount,tvLatitude,tvLongitude;
     MySharedPreference mySharedPreference;
     LoginModel loginModel;
     View view2;
@@ -232,7 +241,25 @@ public class AddReturnsFragment extends Fragment {
     @Override
     public void onResume() {
         getAllBills();
+        if (checkPermissions()) {
+            LocationParams params = new LocationParams.Builder()
+                    .setAccuracy(LocationAccuracy.HIGH)
+                    .setDistance(1f)
+                    .setInterval(5 * 1000)
+                    .build();
+            SmartLocation smart = new SmartLocation.Builder(getContext()).logging(true).build();
+            smart.location().config(params).start(this);
+            //getLocation();
+        }
         super.onResume();
+    }
+    private boolean checkPermissions() {
+        return ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+
+        // If we want background location
+        // on Android 10.0 and higher,
+        // use:
+        // ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
     }
 
     private void create_products_popup() {
@@ -248,7 +275,6 @@ public class AddReturnsFragment extends Fragment {
             txt_no_data.setVisibility(View.GONE);
             products_recycler.setVisibility(View.VISIBLE);
             products_recycler.setAdapter(billsAdapter);
-            products_recycler.setHasFixedSize(true);
             layoutManager = new LinearLayoutManager(getActivity());
             products_recycler.setLayoutManager(layoutManager);
 
@@ -281,10 +307,10 @@ public class AddReturnsFragment extends Fragment {
         if(!TextUtils.isEmpty(client_name)&&!TextUtils.isEmpty(bill_num2)&&!TextUtils.isEmpty(bill_date)&&!fatoraDetailList.isEmpty()){
             if (fragmentAddReturnsBinding.etAfterDiscount.getText().equals("0")){
                 Toast.makeText(getActivity(), "تم", Toast.LENGTH_SHORT).show();
-                addReturnsViewModel.add_bill(user_id,fragmentAddReturnsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentAddReturnsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList);
+                addReturnsViewModel.add_bill(user_id,fragmentAddReturnsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentAddReturnsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList,tvLatitude,tvLongitude);
             }else {
                 Toast.makeText(getActivity(), "تم", Toast.LENGTH_SHORT).show();
-                addReturnsViewModel.add_bill(user_id,fragmentAddReturnsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentAddReturnsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList);
+                addReturnsViewModel.add_bill(user_id,fragmentAddReturnsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentAddReturnsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList,tvLatitude,tvLongitude);
             }
         }else {
             if (TextUtils.isEmpty(bill_num2)){
@@ -339,7 +365,6 @@ public class AddReturnsFragment extends Fragment {
                         layoutManager3 = new LinearLayoutManager(getContext());
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -368,7 +393,6 @@ public class AddReturnsFragment extends Fragment {
                                     layoutManager3 = new LinearLayoutManager(getContext());
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -390,7 +414,6 @@ public class AddReturnsFragment extends Fragment {
                                     layoutManager3 = new LinearLayoutManager(getContext());
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -507,7 +530,6 @@ public class AddReturnsFragment extends Fragment {
                         layoutManager2 = new LinearLayoutManager(getContext());
                         product_recycler.setLayoutManager(layoutManager2);
                         product_recycler.setAdapter(productAdapter);
-                        product_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -532,7 +554,6 @@ public class AddReturnsFragment extends Fragment {
                                     layoutManager2 = new LinearLayoutManager(getContext());
                                     product_recycler.setLayoutManager(layoutManager2);
                                     product_recycler.setAdapter(productAdapter);
-                                    product_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -554,7 +575,6 @@ public class AddReturnsFragment extends Fragment {
                                         layoutManager2 = new LinearLayoutManager(getContext());
                                         product_recycler.setLayoutManager(layoutManager2);
                                         product_recycler.setAdapter(productAdapter);
-                                        product_recycler.setHasFixedSize(true);
                                     }
                                 }
 
@@ -855,7 +875,7 @@ public class AddReturnsFragment extends Fragment {
         layoutManager = new LinearLayoutManager(getContext());
         fragmentAddReturnsBinding.billsRecycler.setAdapter(billsAdapter);
         fragmentAddReturnsBinding.billsRecycler.setLayoutManager(layoutManager);
-        fragmentAddReturnsBinding.billsRecycler.setHasFixedSize(true);
+        //fragmentAddReturnsBinding.billsRecycler.setHasFixedSize(true);
         getTotalPrice();
     }
     private void getTotalPrice() {
@@ -1086,5 +1106,17 @@ public class AddReturnsFragment extends Fragment {
         }else {
             Toast.makeText(getActivity(), "لا يوجد فواتير لعرض نسبة الخصم", Toast.LENGTH_SHORT).show();
         }
+    }
+    @Override
+    public void onLocationUpdated(Location location) {
+        tvLatitude = location.getLatitude();
+        tvLongitude = location.getLongitude();
+        Log.e("lat1",location.getLatitude()+"");
+        fragmentAddReturnsBinding.btnAddBill2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                validation();
+            }
+        });
     }
 }

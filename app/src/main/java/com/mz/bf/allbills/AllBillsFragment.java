@@ -326,7 +326,7 @@ public class AllBillsFragment extends Fragment {
                         layoutManager3 = new LinearLayoutManager(getContext());
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
+
                     }
                 }
                 @Override
@@ -355,7 +355,6 @@ public class AllBillsFragment extends Fragment {
                                     layoutManager3 = new LinearLayoutManager(getContext());
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -377,7 +376,6 @@ public class AllBillsFragment extends Fragment {
                                     layoutManager3 = new LinearLayoutManager(getContext());
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -519,7 +517,6 @@ public class AllBillsFragment extends Fragment {
         fragmentHomeBinding.allBillsRecycler.setAdapter(allBillsAdapter);
         layoutManager = new LinearLayoutManager(getActivity());
         fragmentHomeBinding.allBillsRecycler.setLayoutManager(layoutManager);
-        fragmentHomeBinding.allBillsRecycler.setHasFixedSize(true);
     }
 
     public void setBills_product(Fatora fatora) {
@@ -547,7 +544,6 @@ public class AllBillsFragment extends Fragment {
                             products_recycler.setAdapter(billDetailsAdapter);
                             RecyclerView.LayoutManager layoutmanager = new LinearLayoutManager(getActivity());
                             products_recycler.setLayoutManager(layoutmanager);
-                            products_recycler.setHasFixedSize(true);
                             txt_no_data.setVisibility(View.GONE);
                             products_recycler.setVisibility(View.VISIBLE);
                         }

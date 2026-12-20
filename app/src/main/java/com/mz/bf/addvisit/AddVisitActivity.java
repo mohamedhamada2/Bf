@@ -263,7 +263,6 @@ public class AddVisitActivity extends AppCompatActivity implements OnLocationUpd
                         layoutManager3 = new LinearLayoutManager(AddVisitActivity.this);
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -287,7 +286,6 @@ public class AddVisitActivity extends AppCompatActivity implements OnLocationUpd
                                 layoutManager3 = new LinearLayoutManager(AddVisitActivity.this);
                                 clients_recycler.setLayoutManager(layoutManager3);
                                 clients_recycler.setAdapter(clientAdapter);
-                                clients_recycler.setHasFixedSize(true);
                             }
                         }
 

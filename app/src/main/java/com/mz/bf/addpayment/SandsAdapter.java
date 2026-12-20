@@ -25,8 +25,7 @@ import java.util.List;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
-import butterknife.BindView;
-import butterknife.ButterKnife;
+
 
 public class SandsAdapter extends RecyclerView.Adapter<SandsAdapter.SandsHolder> {
     List<Client> clientList;
@@ -93,21 +92,25 @@ public class SandsAdapter extends RecyclerView.Adapter<SandsAdapter.SandsHolder>
     }
 
     class SandsHolder extends RecyclerView.ViewHolder{
-        @BindView(R.id.txt_sand_num)
         TextView txt_sand_num;
-        @BindView(R.id.txt_sand_date)
+
         TextView txt_sand_date;
-        @BindView(R.id.txt_client_name)
+
         TextView txt_client_name;
-        @BindView(R.id.txt_value)
+
         TextView txt_value;
-        @BindView(R.id.txt_notes)
+
         TextView txt_notes;
-        @BindView(R.id.print_img)
+
         ImageView print_img;
         public SandsHolder(@NonNull @NotNull View itemView) {
             super(itemView);
-            ButterKnife.bind(this,itemView);
+            txt_sand_num = itemView.findViewById(R.id.txt_sand_num);
+            txt_sand_date = itemView.findViewById(R.id.txt_sand_date);
+            txt_client_name = itemView.findViewById(R.id.txt_client_name);
+            txt_value = itemView.findViewById(R.id.txt_value);
+            txt_notes = itemView.findViewById(R.id.txt_notes);
+            print_img = itemView.findViewById(R.id.print_img);
         }
 
         public void setData(Client client) {

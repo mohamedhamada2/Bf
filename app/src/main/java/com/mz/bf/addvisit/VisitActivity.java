@@ -70,6 +70,6 @@ public class VisitActivity extends AppCompatActivity {
         activityVisitBinding.visitsRecycler.setAdapter(sandsAdapter);
         layoutManager = new LinearLayoutManager(this);
         activityVisitBinding.visitsRecycler.setLayoutManager(layoutManager);
-        activityVisitBinding.visitsRecycler.setHasFixedSize(true);
+
     }
 }

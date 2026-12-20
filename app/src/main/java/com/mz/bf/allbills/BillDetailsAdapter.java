@@ -17,8 +17,6 @@ import java.util.Locale;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import butterknife.BindView;
-import butterknife.ButterKnife;
 
 public class BillDetailsAdapter extends RecyclerView.Adapter<BillDetailsAdapter.BillDetailsHolder> {
     List<Detail> detailList;
@@ -49,19 +47,23 @@ public class BillDetailsAdapter extends RecyclerView.Adapter<BillDetailsAdapter.
     }
 
     class BillDetailsHolder extends RecyclerView.ViewHolder{
-        @BindView(R.id.txt_product_name)
+
         TextView product_name;
-        @BindView(R.id.txt_product_price)
+
         TextView product_price;
-        @BindView(R.id.txt_product_amount)
+
         TextView product_amount;
-        @BindView(R.id.txt_product_code)
+
         TextView txt_product_code;
-        @BindView(R.id.txt_total)
+
         TextView txt_total;
         public BillDetailsHolder(@NonNull @NotNull View itemView) {
             super(itemView);
-            ButterKnife.bind(this,itemView);
+            product_name = itemView.findViewById(R.id.txt_product_name);
+            product_price = itemView.findViewById(R.id.txt_product_price);
+            product_amount = itemView.findViewById(R.id.txt_product_amount);
+            txt_product_code = itemView.findViewById(R.id.txt_product_code);
+            txt_total = itemView.findViewById(R.id.txt_total);
         }
 
         public void setData(Detail detail) {

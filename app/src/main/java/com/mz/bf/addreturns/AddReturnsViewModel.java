@@ -2,9 +2,7 @@ package com.mz.bf.addreturns;
 
 import android.app.ProgressDialog;
 import android.content.Context;
-import android.content.Intent;
 import android.util.Log;
-import android.view.View;
 
 import com.mz.bf.Utilities.Utilities;
 import com.mz.bf.addbill.Bill;
@@ -16,7 +14,6 @@ import com.mz.bf.addclient.SuccessModel;
 import com.mz.bf.api.CodeSharedPreferance;
 import com.mz.bf.api.GetDataService;
 import com.mz.bf.api.RetrofitClientInstance;
-import com.mz.bf.uis.activity_print_bill.PrintActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +75,7 @@ public class AddReturnsViewModel {
         }
     }
 
-    public void add_bill(String user_id, String bill_num, String bill_date, String pay_id, String s2, String client_id, String main_branch_id, String sub_branch_id, String ware_houses_id,String price_before_discount ,String totalPrice, String discount, String paid, String remain, String byan, List<FatoraDetail> fatoraDetailList) {
+    public void add_bill(String user_id, String bill_num, String bill_date, String pay_id, String s2, String client_id, String main_branch_id, String sub_branch_id, String ware_houses_id, String price_before_discount , String totalPrice, String discount, String paid, String remain, String byan, List<FatoraDetail> fatoraDetailList, Double tvLatitude, Double tvLongitude) {
         Bill bill = new Bill();
         bill.setUserId(user_id);
         bill.setFatoraDate(bill_date);
@@ -95,6 +92,8 @@ public class AddReturnsViewModel {
         bill.setRemain(remain);
         Log.e("remain",remain);
         bill.setByan(byan);
+        bill.setLat(tvLatitude.toString());
+        bill.setLon(tvLongitude.toString());
         bill.setFatoraDetails(fatoraDetailList);
         if (Utilities.isNetworkAvailable(context)){
             ProgressDialog pd = new ProgressDialog(context);

@@ -12,6 +12,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         tools:context=".addvisit.AddVisitActivity"
+        android:fitsSystemWindows="false"
         android:background="@drawable/bf_cover">
         <RelativeLayout
             android:layout_width="match_parent"

@@ -1,11 +1,15 @@
 package com.mz.bf.addbill;
 
+import android.Manifest;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -30,6 +34,7 @@ import android.widget.Toast;
 
 import com.mz.bf.R;
 import com.mz.bf.Utilities.Utilities;
+import com.mz.bf.addvisit.AddVisitActivity;
 import com.mz.bf.api.CodeSharedPreferance;
 import com.mz.bf.api.GetDataService;
 import com.mz.bf.api.MySharedPreference;
@@ -48,20 +53,29 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.cardview.widget.CardView;
+import androidx.core.app.ActivityCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.room.Room;
+
+import io.nlopez.smartlocation.OnLocationUpdatedListener;
+import io.nlopez.smartlocation.SmartLocation;
+import io.nlopez.smartlocation.location.config.LocationAccuracy;
+import io.nlopez.smartlocation.location.config.LocationParams;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 
-public class BillsFragment extends Fragment {
+public class BillsFragment extends Fragment implements OnLocationUpdatedListener {
     FragmentBillsBinding fragmentBillsBinding;
     AddBillsViewModel addBillsViewModel;
     Calendar myCalendar;
@@ -77,7 +91,7 @@ public class BillsFragment extends Fragment {
     List<FatoraDetail> fatoraDetailList;
     BillsAdapter billsAdapter;
     RecyclerView.LayoutManager layoutManager;
-    Double totalPrice,paid,remain;
+    Double totalPrice,paid,remain,tvLatitude,tvLongitude;
     MySharedPreference mySharedPreference;
     LoginModel loginModel;
     View view2;
@@ -89,6 +103,33 @@ public class BillsFragment extends Fragment {
     Double amount_available;
     CodeSharedPreferance codeSharedPreferance;
     String base_url,more_discount;
+    private static final int LOCATION_PERMISSION_REQUEST_CODE = 1001;
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        locationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(),
+                result -> {
+                    Boolean fineGranted = null;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        fineGranted = result.getOrDefault(Manifest.permission.ACCESS_FINE_LOCATION, false);
+                    }
+                    Boolean coarseGranted = null;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                        coarseGranted = result.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false);
+                    }
+                    if (Boolean.TRUE.equals(fineGranted) && Boolean.TRUE.equals(coarseGranted)) {
+                        startLocationUpdates();
+                    } else {
+                        Toast.makeText(getActivity(),
+                                "لن يتم تسجيل الموقع بدون منح الصلاحية",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -303,12 +344,12 @@ public class BillsFragment extends Fragment {
             }
         });
 
-        fragmentBillsBinding.btnAddBill2.setOnClickListener(new View.OnClickListener() {
+        /*fragmentBillsBinding.btnAddBill2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 validation();
             }
-        });
+        });*/
         return  view;
     }
 
@@ -326,7 +367,6 @@ public class BillsFragment extends Fragment {
             txt_no_data.setVisibility(View.GONE);
             products_recycler.setVisibility(View.VISIBLE);
             products_recycler.setAdapter(billsAdapter);
-            products_recycler.setHasFixedSize(true);
             layoutManager = new LinearLayoutManager(getActivity());
             products_recycler.setLayoutManager(layoutManager);
 
@@ -363,9 +403,9 @@ public class BillsFragment extends Fragment {
         }
         if(!TextUtils.isEmpty(client_name)&&!TextUtils.isEmpty(bill_num2)&&!TextUtils.isEmpty(bill_date)&&!fatoraDetailList.isEmpty()){
             if (fragmentBillsBinding.etAfterDiscount.getText().equals("0")){
-                addBillsViewModel.add_bill(user_id,fragmentBillsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentBillsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList,more_discount);
+                addBillsViewModel.add_bill(user_id,fragmentBillsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentBillsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),"0",paid+"",remain+"","byan",fatoraDetailList,more_discount,tvLatitude,tvLongitude);
             }else {
-                addBillsViewModel.add_bill(user_id,fragmentBillsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentBillsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),fragmentBillsBinding.etDiscount.getText().toString(),paid+"",remain+"","byan",fatoraDetailList,more_discount);
+                addBillsViewModel.add_bill(user_id,fragmentBillsBinding.etBillNum.getText().toString(),bill_date,pay_id,"",client_id,main_branch_id,sub_branch_id,ware_houses_id,df.format(Double.parseDouble(fragmentBillsBinding.etAllTotalPrice.getText().toString())),df.format(price_after_discount),fragmentBillsBinding.etDiscount.getText().toString(),paid+"",remain+"","byan",fatoraDetailList,more_discount,tvLatitude,tvLongitude);
             }
 
         }else {
@@ -417,7 +457,7 @@ public class BillsFragment extends Fragment {
                         layoutManager3 = new LinearLayoutManager(getContext());
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
+
                     }
                 }
                 @Override
@@ -446,7 +486,6 @@ public class BillsFragment extends Fragment {
                                 layoutManager3 = new LinearLayoutManager(getContext());
                                 clients_recycler.setLayoutManager(layoutManager3);
                                 clients_recycler.setAdapter(clientAdapter);
-                                clients_recycler.setHasFixedSize(true);
                             }
                         }
 
@@ -468,7 +507,6 @@ public class BillsFragment extends Fragment {
                                 layoutManager3 = new LinearLayoutManager(getContext());
                                 clients_recycler.setLayoutManager(layoutManager3);
                                 clients_recycler.setAdapter(clientAdapter);
-                                clients_recycler.setHasFixedSize(true);
                             }
                         }
 
@@ -529,10 +567,36 @@ public class BillsFragment extends Fragment {
 
     @Override
     public void onResume() {
-       // Toast.makeText(getActivity(), "mmmmmm", Toast.LENGTH_SHORT).show();
         fatoraDetailList = databaseClass.getDao().getallbills("1");
         getAllBills(fatoraDetailList);
+        if (checkPermissions()) {
+            startLocationUpdates();
+        } else {
+            locationPermissionLauncher.launch(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+        }
         super.onResume();
+    }
+
+    private void startLocationUpdates() {
+        LocationParams params = new LocationParams.Builder()
+                .setAccuracy(LocationAccuracy.HIGH)
+                .setDistance(1f)
+                .setInterval(5 * 1000)
+                .build();
+        SmartLocation smart = new SmartLocation.Builder(getContext()).logging(true).build();
+        smart.location().config(params).start(this);
+    }
+
+    private boolean checkPermissions() {
+        return ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(getContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+
+        // If we want background location
+        // on Android 10.0 and higher,
+        // use:
+        // ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED
     }
 
     private void PerformClientPagination(Integer page, String user_id) {
@@ -589,7 +653,6 @@ public class BillsFragment extends Fragment {
                         layoutManager2 = new LinearLayoutManager(getContext());
                         product_recycler.setLayoutManager(layoutManager2);
                         product_recycler.setAdapter(productAdapter);
-                        product_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -614,7 +677,6 @@ public class BillsFragment extends Fragment {
                                     layoutManager2 = new LinearLayoutManager(getContext());
                                     product_recycler.setLayoutManager(layoutManager2);
                                     product_recycler.setAdapter(productAdapter);
-                                    product_recycler.setHasFixedSize(true);
                                 }
                             }
                             @Override
@@ -635,7 +697,7 @@ public class BillsFragment extends Fragment {
                                 layoutManager2 = new LinearLayoutManager(getContext());
                                 product_recycler.setLayoutManager(layoutManager2);
                                 product_recycler.setAdapter(productAdapter);
-                                product_recycler.setHasFixedSize(true);
+
                             }
                         }
                         @Override
@@ -924,7 +986,7 @@ public class BillsFragment extends Fragment {
             fatoraDetail.setProduct_discount(discount);
             fatoraDetail.setProduct_pouns(bonous);
             fatoraDetail.setNotes("");
-            fatoraDetail.setTotal(total_price+"");
+            fatoraDetail.setTotal(total_price + "");
             fatoraDetail.setFatora_type("1");
             databaseClass.getDao().Addbill(fatoraDetail);
             Toast.makeText(getContext(), "تمت الاضافة بنجاح", Toast.LENGTH_SHORT).show();
@@ -933,7 +995,7 @@ public class BillsFragment extends Fragment {
             fragmentBillsBinding.etProductPrice.setText("");
             fragmentBillsBinding.etTotalPrice.setText("");
             getAllBills(fatoraDetailList);
-        }catch (Exception e){
+        } catch (Exception e) {
             FatoraDetail fatoraDetail = new FatoraDetail();
             fatoraDetail.setProduct_id_fk(product_id);
             fatoraDetail.setProduct_name(product_name);
@@ -943,7 +1005,7 @@ public class BillsFragment extends Fragment {
             fatoraDetail.setProduct_discount(discount);
             fatoraDetail.setProduct_pouns(bonous);
             fatoraDetail.setNotes("");
-            fatoraDetail.setTotal(total_price+"");
+            fatoraDetail.setTotal(total_price + "");
             fatoraDetail.setFatora_type("1");
             databaseClass.getDao().editproduct(fatoraDetail);
             //fragmentBillsBinding.txtProductInCart.setText(fatoraDetailList.size()+"");
@@ -965,7 +1027,6 @@ public class BillsFragment extends Fragment {
         layoutManager = new LinearLayoutManager(getContext());
         fragmentBillsBinding.billsRecycler.setAdapter(billsAdapter);
         fragmentBillsBinding.billsRecycler.setLayoutManager(layoutManager);
-        fragmentBillsBinding.billsRecycler.setHasFixedSize(true);
         getTotalPrice();
     }
     private Double getTotalPrice() {
@@ -1212,5 +1273,18 @@ public class BillsFragment extends Fragment {
         }else {
             Toast.makeText(getActivity(), "لا يوجد فواتير لعرض نسبة الخصم", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    public void onLocationUpdated(Location location) {
+        tvLatitude = location.getLatitude();
+        tvLongitude = location.getLongitude();
+        Log.e("lat1",location.getLatitude()+"");
+        fragmentBillsBinding.btnAddBill2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                validation();
+            }
+        });
     }
 }

@@ -3,14 +3,16 @@ plugins {
 }
 
 android {
-    compileSdkVersion 31
+    namespace "com.mz.bf"
+
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.mz.bf"
-        minSdkVersion 21
-        targetSdkVersion 31
-        versionCode 52
-        versionName "6.1"
+        minSdkVersion 23
+        targetSdkVersion 36
+        versionCode 57
+        versionName "6.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -21,23 +23,30 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildFeatures {
 
         dataBinding true
         viewBinding true
-
         // for view binding:
         // viewBinding true
+    }
+
+}
+configurations.all {
+    resolutionStrategy {
+        force "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24"
     }
 }
 def sizes_version = '1.0.6'
 dependencies {
 
     implementation 'androidx.appcompat:appcompat:1.4.0'
-    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.2'
     implementation 'com.google.android.gms:play-services-maps:18.0.1'
     implementation 'com.google.android.gms:play-services-base:18.0.1'
@@ -51,12 +60,10 @@ dependencies {
     implementation 'com.squareup.retrofit2:converter-gson:2.3.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:3.10.0'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
-    implementation 'com.jakewharton:butterknife:10.2.3'
     implementation 'com.jakewharton.picasso:picasso2-okhttp3-downloader:1.1.0'
     implementation 'com.squareup.picasso:picasso:2.71828'
     implementation "com.google.android.gms:play-services-location:19.0.0"
     implementation 'com.facebook.android:facebook-android-sdk:[8,9)'
-    annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.3'
     apply plugin: 'com.google.gms.google-services'
     implementation 'androidx.room:room-runtime:2.2.6'
     annotationProcessor 'androidx.room:room-compiler:2.2.6'

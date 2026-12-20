@@ -92,6 +92,5 @@ public class ProductsActivityActivity extends AppCompatActivity {
         activityProductsActivityBinding.recyclerSands.setAdapter(productsAdapter);
         layoutManager = new LinearLayoutManager(this);
         activityProductsActivityBinding.recyclerSands.setLayoutManager(layoutManager);
-        activityProductsActivityBinding.recyclerSands.setHasFixedSize(true);
     }
 }

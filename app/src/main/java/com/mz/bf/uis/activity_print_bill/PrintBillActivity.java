@@ -387,7 +387,6 @@ public class PrintBillActivity extends AppCompatActivity {
         binding.orderDetailsRecycler.setAdapter(billDetailsAdapter);
         RecyclerView.LayoutManager layoutmanager = new LinearLayoutManager(this);
         binding.orderDetailsRecycler.setLayoutManager(layoutmanager);
-        binding.orderDetailsRecycler.setHasFixedSize(true);
         binding.orderDetailsRecycler.setVisibility(View.VISIBLE);
     }
     public void setData(Record record) {

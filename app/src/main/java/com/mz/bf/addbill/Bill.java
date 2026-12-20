@@ -67,6 +67,28 @@ public class Bill {
     @Expose
     private List<FatoraDetail> fatoraDetails = null;
 
+    @SerializedName("lat")
+    private String lat;
+
+    public String getLat() {
+        return lat;
+    }
+
+    public void setLat(String lat) {
+        this.lat = lat;
+    }
+
+    public String getLon() {
+        return lon;
+    }
+
+    public void setLon(String lon) {
+        this.lon = lon;
+    }
+
+    @SerializedName("lon")
+    private String lon;
+
     public String getMandoub_discount() {
         return mandoub_discount;
     }

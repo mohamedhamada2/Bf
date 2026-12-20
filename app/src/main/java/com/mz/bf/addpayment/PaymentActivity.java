@@ -248,7 +248,6 @@ public class PaymentActivity extends AppCompatActivity {
                         layoutManager3 = new LinearLayoutManager(PaymentActivity.this);
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -277,7 +276,6 @@ public class PaymentActivity extends AppCompatActivity {
                                     layoutManager3 = new LinearLayoutManager(PaymentActivity.this);
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -299,7 +297,6 @@ public class PaymentActivity extends AppCompatActivity {
                                     layoutManager3 = new LinearLayoutManager(PaymentActivity.this);
                                     clients_recycler.setLayoutManager(layoutManager3);
                                     clients_recycler.setAdapter(clientAdapter);
-                                    clients_recycler.setHasFixedSize(true);
                                 }
                             }
 
@@ -383,7 +380,7 @@ public class PaymentActivity extends AppCompatActivity {
         activityPaymentBinding.recyclerSands.setAdapter(sandsAdapter);
         layoutManager = new LinearLayoutManager(this);
         activityPaymentBinding.recyclerSands.setLayoutManager(layoutManager);
-        activityPaymentBinding.recyclerSands.setHasFixedSize(true);
+
     }
     private void updateLabelStart2(Integer year,Integer month,Integer day) {
         String myFormat = "dd-MM-yyyy";//In which you need put here

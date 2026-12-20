@@ -18,4 +18,8 @@
     <string name="title_activity_maps">Map</string>
     <string name="print">طباعة</string>
     <string name="code">كود النظام</string>
+    <string name="tab_one_string">عرض الفواتير</string>
+    <string name="tab_two_string">عرض المرتجعات</string>
+    <string name="tab_three_string">إضافة مرتجع</string>
+    <string name="tab_four_string">إضافة فاتورة</string>
 </resources>

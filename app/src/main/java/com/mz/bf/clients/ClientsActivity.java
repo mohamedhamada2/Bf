@@ -167,6 +167,5 @@ public class ClientsActivity extends AppCompatActivity {
         activityClientsBinding.visitsRecycler.setAdapter(clientAdapter);
         layoutManager = new LinearLayoutManager(this);
         activityClientsBinding.visitsRecycler.setLayoutManager(layoutManager);
-        activityClientsBinding.visitsRecycler.setHasFixedSize(true);
     }
 }

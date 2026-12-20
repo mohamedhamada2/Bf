@@ -12,6 +12,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="@drawable/bf_cover"
+        android:fitsSystemWindows="false"
         tools:context=".client_safe.MandoubSafeActivity">
         <RelativeLayout
             android:layout_width="match_parent"

@@ -13,7 +13,8 @@
         android:layout_height="match_parent"
         tools:context=".add_masrouf.AddMasroufActivity"
         android:orientation="vertical"
-        android:background="@drawable/bf_cover">
+        android:background="@drawable/bf_cover"
+        android:fitsSystemWindows="false">
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"

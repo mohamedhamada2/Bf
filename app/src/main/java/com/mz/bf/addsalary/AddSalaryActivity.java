@@ -51,6 +51,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -127,6 +130,16 @@ public class AddSalaryActivity extends AppCompatActivity {
                         .get(Calendar.YEAR), myCalendar.get(Calendar.MONTH),
                         myCalendar.get(Calendar.DAY_OF_MONTH)).show();
             }
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(activityAddSalaryBinding.etSandNum, (view, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            view.setPadding(
+                    view.getPaddingLeft(),
+                    systemBars.top,        // key fix for toolbar
+                    view.getPaddingRight(),
+                    view.getPaddingBottom()
+            );
+            return insets;
         });
         activityAddSalaryBinding.spinnerType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -227,7 +240,6 @@ public class AddSalaryActivity extends AppCompatActivity {
                         layoutManager3 = new LinearLayoutManager(AddSalaryActivity.this);
                         clients_recycler.setLayoutManager(layoutManager3);
                         clients_recycler.setAdapter(clientAdapter);
-                        clients_recycler.setHasFixedSize(true);
                     }
                 }
                 @Override
@@ -251,7 +263,7 @@ public class AddSalaryActivity extends AppCompatActivity {
                                 layoutManager3 = new LinearLayoutManager(AddSalaryActivity.this);
                                 clients_recycler.setLayoutManager(layoutManager3);
                                 clients_recycler.setAdapter(clientAdapter);
-                                clients_recycler.setHasFixedSize(true);
+
                             }
                         }
 

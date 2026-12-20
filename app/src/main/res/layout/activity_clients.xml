@@ -12,7 +12,8 @@
         android:layout_height="match_parent"
         tools:context=".clients.ClientsActivity"
         android:orientation="vertical"
-        android:background="#fbfbfb">
+        android:background="#fbfbfb"
+        android:fitsSystemWindows="false">
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
